@@ -327,11 +327,45 @@ ol .active::before {
 .stat-card.text-success h3 { color: #28a745; }
 .stat-card.text-warning h3 { color: #ffc107; }
 
-/* Table Styling */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 2rem 0;
+/* Animated Gradient Background */
+.animated-gradient {
+  background: linear-gradient(135deg, #1387c1, #a0c4d1, #1e2a38, #1387c1);
+  background-size: 300% 300%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Services Section with animated gradient */
+.services.section {
+  position: relative;
+  z-index: 1;
+}
+
+.services.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.3;
+  background: linear-gradient(135deg, #1387c1, #a0c4d1, #1e2a38, #1387c1);
+  background-size: 300% 300%;
+  animation: gradient-shift 15s ease infinite;
+  z-index: -1;
+  border-radius: 10px;
+}
+
+/* Keyframes */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 thead {
@@ -339,10 +373,53 @@ thead {
   color: #ffffff;
 }
 
-th,
-td {
-  padding: 1rem;
-  text-align: center;
+/* About Section Decorative Shapes */
+.about-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #1387c1, #a0c4d1);
+  top: -50px;
+  right: -50px;
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  width: 150px;
+  height: 150px;
+  background: #1e2a38;
+  border: 3px solid #1387c1;
+  bottom: -25px;
+  left: -25px;
+  animation-delay: 2s;
+}
+
+/* Triangle shape using CSS borders */
+.triangle {
+  width: 0;
+  height: 0;
+  border-left: 50px solid transparent;
+  border-right: 50px solid transparent;
+  border-bottom: 70px solid #1387c1;
+  position: absolute;
+  animation: rotate 8s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
 }
 
 tbody tr {
