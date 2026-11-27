@@ -26,6 +26,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/custom.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: FolioOne
@@ -226,8 +227,8 @@
       </div>
 
     <!-- Services Video -->
-    <div id="services-video" class="mt-5">
-      <video playsinline muted loop autoplay>
+    <div id="services-video" class="mt-5 text-center">
+      <video style="width: 100%; max-width: 600px; margin: 0 auto; display: block;">
         <source src="assets/media/7744417-uhd_4096_2160_25fps.mp4" type="video/mp4">
       </video>
     </div>
@@ -289,29 +290,6 @@
 
     <!-- Main JS File -->
     <script src="assets/js/main.js"></script>
-
-    <!-- Services Video Script -->
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const video = document.querySelector('#services-video video');
-        
-        // Play video when scrolled into view
-        const videoSection = document.querySelector('#services-video');
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              video.play();
-            } else {
-              video.pause();
-            }
-          });
-        });
-        
-        if (videoSection) {
-          observer.observe(videoSection);
-        }
-      });
-    </script>
 
     <!-- Service Audio Script -->
     <script>
