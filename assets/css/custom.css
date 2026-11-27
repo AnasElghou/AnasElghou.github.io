@@ -285,6 +285,48 @@ ol .active::before {
   box-shadow: inset 0 0 0 1px #101a20;
 }
 
+/* Skill Progress Statistics */
+.skill-statistics .stat-card {
+  background: rgba(20, 30, 38, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  transition: transform 0.3s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-statistics .stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--bs-primary);
+  border-radius: 8px 8px 0 0;
+}
+
+.skill-statistics .stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.skill-statistics .stat-card h3 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-statistics .stat-card h5 {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Card color classes */
+.stat-card.text-primary h3 { color: #1387c1; }
+.stat-card.text-success h3 { color: #28a745; }
+.stat-card.text-warning h3 { color: #ffc107; }
+
 /* Table Styling */
 table {
   width: 100%;
