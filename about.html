@@ -27,6 +27,33 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
+  <!-- Audio Player Styles -->
+  <style>
+    .audio-section {
+      margin-top: 4rem;
+      padding-top: 4rem;
+      border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    }
+    .audio-player {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .about-section audio {
+      width: 70%;
+      max-width: 300px;
+    }
+    .play-pause-btn {
+      display: none;
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--accent-color);
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+  </style>
+
   <!-- =======================================================
   * Template Name: FolioOne
   * Template URL: https://bootstrapmade.com/folioone-bootstrap-portfolio-website-template/
@@ -113,6 +140,24 @@
         <!-- End Intro + Photo -->
       </div>
     </section><!-- /About Section -->
+
+    <!-- Audio Section -->
+    <section id="audio" class="audio section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="audio-player">
+              <audio loop preload="metadata">
+                <source src="assets/media/leberch-piano-628075.mp3" type="audio/mpeg">
+              </audio>
+              <button class="play-pause-btn" id="playBtn">
+                <i class="bi bi-play-fill"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Audio Section -->
 
     <!-- Skills Section -->
     <section id="skills" class="skills section">
@@ -221,6 +266,31 @@
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
 
-</body>
+  <!-- Audio Player Script -->
+  <script>
+    // Audio player functionality
+    const audio = document.querySelector('#audio audio');
+    const playBtn = document.querySelector('.play-pause-btn');
+    
+    // Auto-play audio when section loads (will be blocked by browsers, user must click play)
+    document.addEventListener('DOMContentLoaded', () => {
+      audio.play().catch(() => {
+        // Auto-play prevented by browser policy
+        // Show play button for user interaction
+        playBtn.style.display = 'block';
+      });
+    });
+    
+    // Toggle play/pause
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        playBtn.innerHTML = '<i class="bi bi-pause-fill"></i>';
+      } else {
+        audio.pause();
+        playBtn.innerHTML = '<i class="bi bi-play-fill"></i>';
+      }
+    });
+  </script>
 
 </html>
