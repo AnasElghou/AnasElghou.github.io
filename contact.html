@@ -128,31 +128,73 @@
               <h3>Get In Touch</h3>
               <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <form id="contact-form" action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
                 <div class="row gy-4">
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                    <div class="mb-3">
+                      <label class="form-label">First Name <span class="text-danger">*</span></label>
+                      <input type="text" name="first_name" class="form-control" placeholder="First name" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
                   </div>
-
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label class="form-label">Last Name <span class="text-danger">*</span></label>
+                      <input type="text" name="last_name" class="form-control" placeholder="Last name" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
                   </div>
-
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                      <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+                      <input type="text" name="phone" class="form-control" placeholder="+370 6xx xxxxx" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                    <div class="mb-3">
+                      <label class="form-label">Address <span class="text-danger">*</span></label>
+                      <input type="text" name="address" class="form-control" placeholder="Street address" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
                   </div>
-
                   <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                    <div class="mb-3">
+                      <label class="form-label">Rate your experience (1-10) <span class="text-danger">*</span></label>
+                      <div class="row gy-2">
+                        <div class="col-4">
+                          <div class="mb-0">
+                            <input type="number" name="rating1" class="form-control" min="1" max="10" required>
+                            <div class="invalid-feedback"></div>
+                          </div>
+                        </div>
+                        <div class="col-4">
+                          <div class="mb-0">
+                            <input type="number" name="rating2" class="form-control" min="1" max="10" required>
+                            <div class="invalid-feedback"></div>
+                          </div>
+                        </div>
+                        <div class="col-4">
+                          <div class="mb-0">
+                            <input type="number" name="rating3" class="form-control" min="1" max="10" required>
+                            <div class="invalid-feedback"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-
                   <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                    <button type="submit" class="btn">Send Message</button>
+                    <div id="form-results"></div>
+                    <button type="submit" class="btn btn-primary" disabled>Submit</button>
+                    <button type="button" class="btn btn-secondary ms-2">Clear</button>
                   </div>
 
                 </div>
@@ -209,6 +251,9 @@
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Custom JS File -->
+  <script src="assets/js/custom.js"></script>
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
