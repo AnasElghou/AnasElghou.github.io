@@ -233,7 +233,8 @@ document.addEventListener('DOMContentLoaded', function() {
       if (range <= 0) {
         progressPct = 0;
       } else {
-        const rawPct = ((totalXp - levelStart) / range) * 100;
+        // Add +1 epsilon so entering a new level shows at least ~1% progress instead of 0%
+        const rawPct = ((totalXp - levelStart + 1) / range) * 100;
         progressPct = Math.min(Math.max(Math.round(rawPct), 0), 100);
       }
     }
