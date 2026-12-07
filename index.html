@@ -137,15 +137,15 @@
         <div class="mb-4">
           <div class="row g-3">
             <div class="col-4 text-center">
-              <h3 class="text-primary">365 XP</h3>
+              <h3 class="text-primary" id="total-xp">365 XP</h3>
               <small>Total XP</small>
             </div>
             <div class="col-4 text-center">
-              <h3 class="text-success">Level 4</h3>
+              <h3 class="text-success" id="level-value">Level 4</h3>
               <small>Professional</small>
             </div>
             <div class="col-4 text-center">
-              <h3 class="text-warning">Professional</h3>
+              <h3 class="text-warning" id="rank-value">Professional</h3>
               <small>Rank</small>
             </div>
           </div>
@@ -155,7 +155,7 @@
         <div class="mb-5">
           <h5>Progress Toward Next Rank</h5>
           <div class="progress" style="height: 30px;">
-            <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="300" aria-valuemin="0" aria-valuemax="300">
+            <div class="progress-bar bg-success" id="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="300" aria-valuemin="0" aria-valuemax="300">
               100% Max Rank Reached
             </div>
           </div>
@@ -170,36 +170,7 @@
               <div class="card-header bg-secondary text-white py-3">
                 <h5 class="m-0"><i class="bi bi-check2-all me-2"></i>Planned</h5>
               </div>
-              <div class="card-body p-4">
-                <ul class="list-unstyled">
-                  <li class="mb-3">
-                    <div class="d-flex w-100 justify-content-between">
-                      <h6 class="mb-0">Python</h6>
-                      <span class="badge bg-primary">80 XP</span>
-                    </div>
-                    <small class="text-muted">Learning advanced Python techniques</small>
-                  </li>
-                  <li class="mb-3">
-                    <div class="d-flex w-100 justify-content-between">
-                      <h6 class="mb-0">TensorFlow</h6>
-                      <span class="badge bg-primary">50 XP</span>
-                    </div>
-                    <small class="text-muted">Deep learning implementation</small>
-                  </li>
-                  <li class="mb-3">
-                    <div class="d-flex w-100 justify-content-between">
-                      <h6 class="mb-0">SQL</h6>
-                      <span class="badge bg-secondary">40 XP</span>
-                    </div>
-                    <small class="text-muted">Database management</small>
-                  </li>
-                </ul>
-                <hr>
-                <div class="d-flex justify-content-between small text-muted">
-                  <span>Total XP: 170</span>
-                  <span>Status: Upcoming</span>
-                </div>
-              </div>
+              <div class="card-body p-4" id="planned-column"></div>
             </div>
           </div>
 
@@ -209,29 +180,7 @@
               <div class="card-header bg-warning text-white py-3">
                 <h5 class="m-0"><i class="bi bi-arrow-clockwise me-2"></i>In Progress</h5>
               </div>
-              <div class="card-body p-4">
-                <ul class="list-unstyled">
-                  <li class="mb-3">
-                    <div class="d-flex w-100 justify-content-between">
-                      <h6 class="mb-0">Machine Learning</h6>
-                      <span class="badge bg-warning">70 XP</span>
-                    </div>
-                    <small class="text-muted">Working on model optimization</small>
-                  </li>
-                  <li class="mb-3">
-                    <div class="d-flex w-100 justify-content-between">
-                      <h6 class="mb-0">Git & Version Control</h6>
-                      <span class="badge bg-warning">35 XP</span>
-                    </div>
-                    <small class="text-muted">Mastering git workflows</small>
-                  </li>
-                </ul>
-                <hr>
-                <div class="d-flex justify-content-between small text-muted">
-                  <span>Total XP: 105</span>
-                  <span>Status: Active</span>
-                </div>
-              </div>
+              <div class="card-body p-4" id="in-progress-column"></div>
             </div>
           </div>
 
@@ -241,29 +190,7 @@
               <div class="card-header bg-success text-white py-3">
                 <h5 class="m-0"><i class="bi bi-check-circle me-2"></i>Completed</h5>
               </div>
-              <div class="card-body p-4">
-                <ul class="list-unstyled">
-                  <li class="mb-3">
-                    <div class="d-flex w-100 justify-content-between">
-                      <h6 class="mb-0">Data Analysis</h6>
-                      <span class="badge bg-success">60 XP</span>
-                    </div>
-                    <small class="text-muted">Completed exploratory data analysis project</small>
-                  </li>
-                  <li class="mb-3">
-                    <div class="d-flex w-100 justify-content-between">
-                      <h6 class="mb-0">Docker</h6>
-                      <span class="badge bg-success">30 XP</span>
-                    </div>
-                    <small class="text-muted">Containerized application deployment</small>
-                  </li>
-                </ul>
-                <hr>
-                <div class="d-flex justify-content-between small text-muted">
-                  <span>Total XP: 90</span>
-                  <span>Status: Done</span>
-                </div>
-              </div>
+              <div class="card-body p-4" id="completed-column"></div>
             </div>
           </div>
         </div>
@@ -273,7 +200,7 @@
           <!-- Total Skills -->
           <div class="col-6 col-md-3 text-center">
             <div class="stat-card bg-dark text-white">
-              <h3 class="text-primary">7</h3>
+              <h3 class="text-primary" id="total-skills">7</h3>
               <h5>Total Skills</h5>
             </div>
           </div>
@@ -281,7 +208,7 @@
           <!-- Completed Skills -->
           <div class="col-6 col-md-3 text-center">
             <div class="stat-card bg-dark text-white">
-              <h3 class="text-success">2</h3>
+              <h3 class="text-success" id="completed-skills">2</h3>
               <h5>Completed</h5>
             </div>
           </div>
@@ -289,7 +216,7 @@
           <!-- Completion Rate -->
           <div class="col-6 col-md-3 text-center">
             <div class="stat-card bg-dark text-white">
-              <h3 class="text-warning">29%</h3>
+              <h3 class="text-warning" id="completion-rate">29%</h3>
               <h5>Completion Rate</h5>
             </div>
           </div>
@@ -297,7 +224,7 @@
           <!-- In Progress -->
           <div class="col-6 col-md-3 text-center">
             <div class="stat-card bg-dark text-white">
-              <h3 class="text-warning">2</h3>
+              <h3 class="text-warning" id="in-progress-skills">2</h3>
               <h5>In Progress</h5>
             </div>
           </div>
@@ -345,6 +272,9 @@
     <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
     <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
     <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+    <!-- Custom JS File -->
+    <script src="assets/js/custom.js"></script>
 
     <!-- Main JS File -->
     <script src="assets/js/main.js"></script>
