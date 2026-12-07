@@ -246,21 +246,17 @@ document.addEventListener('DOMContentLoaded', function() {
       if (!col) return;
 
       const card = document.createElement('div');
-      card.className = 'card bg-dark text-white h-100 mb-3';
+      card.className = 'kanban-card mb-3';
       card.innerHTML = `
-        <div class="card-body p-3">
-          <div class="d-flex w-100 justify-content-between align-items-start">
-            <h6 class="mb-0 fw-bold">${skill.name}</h6>
-            <span class="badge bg-${skill.status === 'Completed' ? 'success' : skill.status === 'In Progress' ? 'warning' : 'primary'}">
-              ${skill.xp} XP
-            </span>
-          </div>
-          <select class="form-select form-select-sm status-select mt-2" data-index="${index}">
-            <option value="Planned" ${skill.status === 'Planned' ? 'selected' : ''}>Planned</option>
-            <option value="In Progress" ${skill.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-            <option value="Completed" ${skill.status === 'Completed' ? 'selected' : ''}>Completed</option>
-          </select>
-        </div>
+        <h6 class="mb-0 fw-bold">${skill.name}</h6>
+        <span class="badge xp-badge bg-${skill.status === 'Completed' ? 'success' : skill.status === 'In Progress' ? 'warning' : 'primary'}">
+          ${skill.xp} XP
+        </span>
+        <select class="form-select form-select-sm status-select mt-2" data-index="${index}">
+          <option value="Planned" ${skill.status === 'Planned' ? 'selected' : ''}>Planned</option>
+          <option value="In Progress" ${skill.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+          <option value="Completed" ${skill.status === 'Completed' ? 'selected' : ''}>Completed</option>
+        </select>
       `;
       col.appendChild(card);
 
