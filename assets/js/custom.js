@@ -186,7 +186,12 @@ document.addEventListener('DOMContentLoaded', function() {
   function loadFromLocalStorage() {
     try {
       const saved = localStorage.getItem(SKILLS_STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
     } catch (e) {
       console.warn('localStorage read error:', e);
     }
@@ -224,7 +229,13 @@ document.addEventListener('DOMContentLoaded', function() {
       progressPct = 100;
     } else {
       const range = levelEnd - levelStart;
-      progressPct = Math.min(Math.max(((totalXp - levelStart) / range) * 100, 0), 100);
+      // Guard against division by zero
+      if (range <= 0) {
+        progressPct = 0;
+      } else {
+        const rawPct = ((totalXp - levelStart) / range) * 100;
+        progressPct = Math.min(Math.max(Math.round(rawPct), 0), 100);
+      }
     }
 
     const completionRate = skills.length > 0 ? Math.round((completedCount / skills.length) * 100) : 0;
@@ -259,7 +270,6 @@ document.addEventListener('DOMContentLoaded', function() {
           <option value="Completed" ${skill.status === 'Completed' ? 'selected' : ''}>Completed</option>
         </select>
       `;
-      `;
       col.appendChild(card);
 
       const select = card.querySelector('.status-select');
@@ -287,8 +297,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const progressBar = document.getElementById('progress-bar');
     if (progressBar) {
       progressBar.style.width = `${progress.progressPct}%`;
-      progressBar.setAttribute('aria-valuenow', Math.round(progress.progressPct));
-      progressBar.textContent = progress.level === 4 ? '100% Max Rank Reached' : `${Math.round(progress.progressPct)}%`;
+      progressBar.setAttribute('aria-valuenow', progress.progressPct);
+      if (progress.level === 4) {
+        progressBar.textContent = '100% Max Rank Reached';
+      } else {
+        progressBar.textContent = `${progress.progressPct}%`;
+      }
     }
 
     // Stats
