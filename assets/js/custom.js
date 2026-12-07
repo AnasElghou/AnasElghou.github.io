@@ -207,28 +207,29 @@ document.addEventListener('DOMContentLoaded', function() {
     const totalXp = skills.filter(s => s.status === 'Completed').reduce((sum, s) => sum + s.xp, 0);
     const completedCount = skills.filter(s => s.status === 'Completed').length;
 
-    let level, rank;
-    if (totalXp >= 300) { level = 4; rank = 'Professional'; }
-    else if (totalXp >= 150) { level = 3; rank = 'Specialist'; }
-    else if (totalXp >= 50) { level = 2; rank = 'Trainee'; }
-    else { level = 1; rank = 'Beginner'; }
+    let level, rank, levelStart, levelEnd;
+
+    if (totalXp >= 300) {
+      level = 4; rank = 'Professional'; levelStart = 300; levelEnd = 300;
+    } else if (totalXp >= 150) {
+      level = 3; rank = 'Specialist'; levelStart = 150; levelEnd = 299;
+    } else if (totalXp >= 50) {
+      level = 2; rank = 'Trainee'; levelStart = 50; levelEnd = 149;
+    } else {
+      level = 1; rank = 'Beginner'; levelStart = 0; levelEnd = 49;
+    }
 
     let progressPct;
     if (level === 4) {
       progressPct = 100;
-    } else if (level === 1) {
-      progressPct = Math.min((totalXp / 49) * 100, 100);
-    } else if (level === 2) {
-      progressPct = Math.min(((totalXp - 50) / 99) * 100, 100);
-    } else if (level === 3) {
-      progressPct = Math.min(((totalXp - 150) / 149) * 100, 100);
     } else {
-      progressPct = 0;
+      const range = levelEnd - levelStart;
+      progressPct = Math.min(Math.max(((totalXp - levelStart) / range) * 100, 0), 100);
     }
 
     const completionRate = skills.length > 0 ? Math.round((completedCount / skills.length) * 100) : 0;
 
-    return { totalXp, level, rank, progressPct, completedCount, completionRate };
+    return { totalXp, level, rank, progressPct, completedCount, completionRate, levelStart, levelEnd };
   }
 
   /* ---- Function 4: renderBoard ---- */
@@ -257,6 +258,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <option value="In Progress" ${skill.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
           <option value="Completed" ${skill.status === 'Completed' ? 'selected' : ''}>Completed</option>
         </select>
+      `;
       `;
       col.appendChild(card);
 
