@@ -225,18 +225,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     let progressPct;
-    if (level === 4) {
-      progressPct = 100;
-    } else {
-      const range = levelEnd - levelStart;
-      // Guard against division by zero
-      if (range <= 0) {
-        progressPct = 0;
-      } else {
-        // Add +1 epsilon so entering a new level shows at least ~1% progress instead of 0%
-        const rawPct = ((totalXp - levelStart + 1) / range) * 100;
-        progressPct = Math.min(Math.max(Math.round(rawPct), 0), 100);
-      }
+    const MAX_XP = 300;
+    progressPct = Math.min(Math.max(Math.round((totalXp / MAX_XP) * 100), 0), 100);
     }
 
     const completionRate = skills.length > 0 ? Math.round((completedCount / skills.length) * 100) : 0;
