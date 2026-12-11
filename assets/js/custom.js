@@ -3,11 +3,10 @@
    Laboratory Work 12 - Dynamic Skill Progress Module
    ============================================================ */
 
-/* ------------------------------------------------------------
-   Lab 11: Contact Form Validation
-   ------------------------------------------------------------ */
 document.addEventListener('DOMContentLoaded', function() {
-  // ========== Lab 11: Contact Form ==========
+  /* ------------------------------------------------------------
+     Lab 11: Contact Form Validation
+     ------------------------------------------------------------ */
   const form = document.querySelector('.php-email-form');
   if (form) {
     const firstName = form.querySelector('input[name="first_name"]');
@@ -182,6 +181,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   let skills = loadFromLocalStorage();
 
+  /* ---- Function 1: loadFromLocalStorage ---- */
   function loadFromLocalStorage() {
     try {
       const saved = localStorage.getItem(SKILLS_STORAGE_KEY);
@@ -197,6 +197,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return defaultSkills.map(s => ({ ...s }));
   }
 
+  /* ---- Function 2: saveToLocalStorage ---- */
   function saveToLocalStorage() {
     try {
       localStorage.setItem(SKILLS_STORAGE_KEY, JSON.stringify(skills));
@@ -205,6 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
+  /* ---- Function 3: calculateProgress ---- */
   function calculateProgress() {
     const totalXp = skills.filter(s => s.status === 'Completed').reduce((sum, s) => sum + s.xp, 0);
     const completedCount = skills.filter(s => s.status === 'Completed').length;
@@ -221,6 +223,7 @@ document.addEventListener('DOMContentLoaded', function() {
       level = 1; rank = 'Beginner'; levelStart = 0; levelEnd = 49;
     }
 
+    // Overall Progress toward 300 XP (Max Rank)
     const MAX_XP = 300;
     const progressPct = Math.min(Math.max(Math.round((totalXp / MAX_XP) * 100), 0), 100);
     const completionRate = skills.length > 0 ? Math.round((completedCount / skills.length) * 100) : 0;
@@ -228,6 +231,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return { totalXp, level, rank, progressPct, completedCount, completionRate, levelStart, levelEnd };
   }
 
+  /* ---- Function 4: renderBoard ---- */
   function renderBoard() {
     const columns = {
       'Planned': document.getElementById('planned-column'),
@@ -265,9 +269,11 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
+  /* ---- Function 5: updateUI ---- */
   function updateUI() {
     const progress = calculateProgress();
 
+    // XP / Level / Rank
     const totalXpEl = document.getElementById('total-xp');
     const levelEl = document.getElementById('level-value');
     const rankEl = document.getElementById('rank-value');
@@ -275,6 +281,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (levelEl) levelEl.textContent = `Level ${progress.level}`;
     if (rankEl) rankEl.textContent = progress.rank;
 
+    // Overall Progress Bar
     const progressBar = document.getElementById('progress-bar');
     if (progressBar) {
       progressBar.style.width = `${progress.progressPct}%`;
@@ -282,6 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
       progressBar.textContent = progress.level === 4 ? '100% Max Rank Reached' : `${progress.progressPct}%`;
     }
 
+    // Dynamic Rank Message
     const rankMessageEl = document.getElementById('rank-message');
     if (rankMessageEl) {
       if (progress.level === 4) {
@@ -292,6 +300,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
+    // Stats
     const totalSkillsEl = document.getElementById('total-skills');
     const completedSkillsEl = document.getElementById('completed-skills');
     const completionRateEl = document.getElementById('completion-rate');
@@ -301,15 +310,18 @@ document.addEventListener('DOMContentLoaded', function() {
     if (completedSkillsEl) completedSkillsEl.textContent = progress.completedCount;
     if (completionRateEl) completionRateEl.textContent = `${progress.completionRate}%`;
     if (inProgressEl) {
-      inProgressEl.textContent = skills.filter(s => s.status === 'In Progress').length;
+      const inProgressCount = skills.filter(s => s.status === 'In Progress').length;
+      inProgressEl.textContent = inProgressCount;
     }
   }
 
+  /* ---- Function 6: init ---- */
   function init() {
     renderBoard();
     updateUI();
   }
 
+  // Initialize if skill progress elements exist on this page
   if (document.getElementById('skill-progress') || document.getElementById('planned-column')) {
     init();
   }
