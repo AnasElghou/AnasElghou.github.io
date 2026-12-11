@@ -306,6 +306,19 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
+    // Rank Message (dynamic based on level)
+    const rankMessageEl = document.getElementById('rank-message');
+    if (rankMessageEl) {
+      if (progress.level === 4) {
+        rankMessageEl.textContent = 'You have achieved Professional Rank!';
+        rankMessageEl.className = 'text-success d-block';
+      } else {
+        const xpNeeded = (progress.levelEnd + 1) - progress.totalXp;
+        rankMessageEl.textContent = `Current Rank: ${progress.rank} — ${xpNeeded} XP needed for next rank`;
+        rankMessageEl.className = 'text-warning d-block';
+      }
+    }
+
     // Stats
     const totalSkillsEl = document.getElementById('total-skills');
     const completedSkillsEl = document.getElementById('completed-skills');
