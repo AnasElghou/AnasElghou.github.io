@@ -227,7 +227,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let progressPct;
     const MAX_XP = 300;
     progressPct = Math.min(Math.max(Math.round((totalXp / MAX_XP) * 100), 0), 100);
-    }
 
     const completionRate = skills.length > 0 ? Math.round((completedCount / skills.length) * 100) : 0;
 
